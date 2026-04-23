@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Yummy Food Corner</title>
+
+    <link rel="stylesheet" href="style2.css">
+
+    <style>
+        #search-section{
+            text-align:center;
+            margin:20px 0;
+        }
+        #search-section input{
+            width:300px;
+            padding:10px 15px;
+            border-radius:25px;
+            border:1px solid #ccc;
+            outline:none;
+            font-size:16px;
+        }
+        #search-section button{
+            padding:10px;
+            border-radius:20px;
+            cursor:pointer;
+        }
+        #searchResult{
+            text-align:center;
+            font-size:18px;
+        }
+        #searchResult p{
+            margin:5px;
+            cursor:pointer;
+            background:#fff;
+            display:inline-block;
+            padding:5px 10px;
+            border-radius:10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1 id="top">MINUTE MEALS BY</h1>
+    <h1 id="top1">SAMIKSHA</h1>
+</header>
+
+<hr>
+
+<nav id="navbar">
+    <img src="logo.jpeg" alt="logo" height="200">
+
+    <div class="my_menu">
+        <ul class="menu">
+            <li><a href="homepage.html">Home</a></li>
+
+            <li class="has-submenu">
+                <a href="#" class="menu-link">CATEGORY</a>
+                <ul class="submenu">
+                    <li><a href="breakfast.html">BREAKFAST</a></li>
+                    <li><a href="lunch.html">LUNCH</a></li>
+                    <li><a href="dinner.html">DINNER</a></li>
+                    <li><a href="snack.html">SNACKS</a></li>
+                    <li><a href="drinks.html">DRINKS</a></li>
+                </ul>
+            </li>
+
+            <li><a href="ABOUT US.HTML">About</a></li>
+            <li><a href="contactform.html">Contact Us</a></li>
+            <li><a href="star.html">REVIEWS</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- 🔍 SEARCH -->
+<div id="search-section">
+    <input type="text" id="searchInput" placeholder="Search your favourite recipe..." onkeyup="showResults()">
+    <button onclick="searchRecipe()">Search</button>
+</div>
+
+<div id="searchResult"></div>
+
+<!-- CONTENT -->
+<div id="container1">
+    <div id="row1">The Recipe For Happiness</div>
+    <button class="btn">HEALTHY RECIPES</button>
+
+    <div id="container3">
+        <div id="row2">
+            <button class="btn"><a href="featured recipes.html">FEATURED RECIPES</a></button>
+        </div>
+        <div id="row3">
+            <button class="btn"><a href="drinks.html">SPECIAL BEVERAGES</a></button>
+        </div>
+    </div>
+</div>
+
+<hr>
+
+<h1 id="top3">Featured Products</h1>
+
+<div id="container4">
+    <div id="row4">
+        <button class="btn"><a href="snack.html">SNACKS IDEAS</a></button>
+    </div>
+    <div id="row5">
+        <button class="btn"><a href="breakfast.html">BREAKFAST IDEAS</a></button>
+    </div>
+    <div id="row6">
+        <button class="btn"><a href="lunch.html">MAIN COURSE IDEAS</a></button>
+    </div>
+</div>
+
+
+<footer>
+    <marquee>
+        Copyright © 2025-2026 MINUTE MEALS BY SAMIKSHA.
+    </marquee>
+</footer>
+
+<!-- MENU SCRIPT -->
+<script>
+document.querySelectorAll('.menu-link').forEach(link => {
+    link.addEventListener('click', function (e) {
+        e.preventDefault();
+        let submenu = this.nextElementSibling;
+        submenu.classList.toggle('show-submenu');
+    });
+});
+</script>
+
+<!-- 🔥 SMART SEARCH SCRIPT -->
+<script>
+
+let recipes = [
+    "poha",
+    "paneer butter masala",
+    "puri aloo",
+    "palak paneer",
+    "kadhi chawal",
+    "golgappe",
+    "briyani",
+    "daal chawal",
+    "samosa",
+    "vada",
+    "veg sandwich",
+    "veg paratha",
+    "cold cofee",
+    "dimsumps",
+    "nachos",
+    "moong",
+    "neer",
+    "omlette",
+    "orange",
+    "palak",
+    "idli",
+    "malai",
+    "mini burger",
+    "mix veg",
+    "spring",
+    "rajma",
+    "matcha",
+    "tea",
+    
+    "watermelon",
+    "sarson da saag",
+    "mojito",
+    "masala jeera",
+    "panner roti",
+    "upma",
+    "lauki",
+    "lime",
+    "mojito",
+    "khichdi",
+
+    
+   
+    
+];
+
+// suggestions (multi-word)
+function showResults() {
+    let value = document.getElementById("searchInput").value.toLowerCase().trim();
+    let resultBox = document.getElementById("searchResult");
+
+    resultBox.innerHTML = "";
+
+    if (value === "") return;
+
+    let words = value.split(" ");
+    let found = false;
+
+    recipes.forEach(item => {
+        let itemLower = item.toLowerCase();
+
+        let match = words.some(word => itemLower.includes(word));
+
+        if (match) {
+            resultBox.innerHTML += 
+            `<p onclick="goToPage('${item}')">✅ ${item}</p>`;
+            found = true;
+        }
+    });
+
+    if (!found) {
+        resultBox.innerHTML = "<p>❌ Recipe not found</p>";
+    }
+}
+
+// open page
+function goToPage(item) {
+    item = item.toLowerCase();
+
+    if (item.includes("poha")) {
+        window.location.href = "poha recipe.html";
+    }
+   
+    else if (item.includes("kadhi")) {
+        window.location.href = "kadhi chawal.html";
+    }
+    else if (item.includes("palak")) {
+        window.location.href = "palak panner.html";
+    }
+    else if (item.includes("puri")) {
+        window.location.href = "aloo puri.html";
+    }
+    else if (item.includes("samosa")) {
+        window.location.href = "samosa.html";
+    }
+    else if (item.includes("vada")) {
+        window.location.href = "vada.html";
+    }
+    else if (item.includes("sandwich")) {
+        window.location.href = " sandwich.html";
+    }
+    else if (item.includes("paratha")) {
+        window.location.href = " paratha rolls.html";
+    }
+    else if (item.includes("coffee")) {
+        window.location.href = "cold coffee.html";
+    }
+    else if (item.includes("lemon rice")) {
+        window.location.href = "lemon rice .html";
+    }
+    else if (item.includes("cold cofee")) {
+        window.location.href = "cold cofee.html";
+        
+    }
+    else if (item.includes("golgappe")) {
+        window.location.href = "golgappe.html";
+        
+    }
+    else if (item.includes("dimsumps")) {
+        window.location.href = "dimsumps.html";
+    }
+    else if (item.includes("briyani")) {
+        window.location.href = "briyani.html";
+    }
+     else if (item.includes("neer")) {
+        window.location.href = "neer.html";
+
+    }
+     else if (item.includes("omlette")) {
+        window.location.href = "omlette.html";
+
+    }
+     else if (item.includes("nachos")) {
+        window.location.href = "nachos.html";
+    }
+     else if (item.includes("moong")) {
+        window.location.href = "moong.html";
+    }
+    else if (item.includes("idli")) {
+        window.location.href = "idli.html";
+    }
+    else if (item.includes("orange")) {
+        window.location.href = "orange.html";
+    }
+    else if (item.includes("malai")) {
+        window.location.href = "malai.html";
+    }
+    else if (item.includes("moong")) {
+        window.location.href = "moong.html";
+    }
+    
+   
+    else if (item.includes("mini burger")) {
+        window.location.href = "mini burger.html";
+    }
+
+    else if (item.includes("mix veg")) {
+        window.location.href = "mix veg.html";
+    }
+
+    else if (item.includes("nachos")) {
+        window.location.href = "nachos.html";
+    }
+    else if (item.includes("idli")) {
+        window.location.href = "idli.html";
+    }
+    
+    else if (item.includes("matcha")) {
+        window.location.href = "matcha.html";
+    }
+    else if (item.includes("rajma")) {
+        window.location.href = "rajma.html";
+    }
+
+    else if (item.includes("spring")) {
+        window.location.href = "spring.html";
+    }
+
+    else if (item.includes("tea")) {
+        window.location.href = "tea.html";
+    }
+
+    else if (item.includes("upma")) {
+        window.location.href = "upma.html";
+    }
+
+    else if (item.includes("sarson da saag")) {
+        window.location.href = "sarson da saag.html";
+    }
+
+    else if (item.includes("masala jeera")) {
+        window.location.href = "masala jeera.html";
+    }
+
+    else if (item.includes("lauki")) {
+        window.location.href = "lauki.html";
+    }
+    
+     else if (item.includes("lime")) {
+        window.location.href = "lime.html";
+    }
+    
+    
+     else if (item.includes("mojito")) {
+        window.location.href = "mojito.html";
+    }
+
+    else if (item.includes("khichdi")) {
+        window.location.href = "khichdi.html";
+    }
+
+    
+    
+    
+
+    else {
+        alert("Recipe not found ❌");
+    }
+}
+
+// button search
+function searchRecipe() {
+    let value = document.getElementById("searchInput").value;
+    goToPage(value);
+}
+
+</script>
+
+</body>
+</html>
+
